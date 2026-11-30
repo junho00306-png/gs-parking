@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko-KR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v24</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v25</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="" crossorigin="anonymous">
 <style> 
 :root{--navy:#132941;--navy2:#203d56;--ink:#172b40;--muted:#6b7c8f;--line:#dce5ec;--teal:#078d87;--teal-tint:#e5f5f3;--blue:#3d7196;--surface:#fff;--bg:#f3f6f8;--warn:#a56d13;--warnbg:#fff6de}
@@ -390,7 +390,7 @@ body.svnight .sv-stat{background:#1d2b4a!important;color:#fff!important}
 </style>
 </head><body>
 <div class="app">
-<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v24 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
+<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v25 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
 <aside class="left"><div class="left-top"><div class="mini-cap">BUILDING DIRECTORY</div><h2 class="section-title">건축물 찾기</h2><p class="section-desc">아파트는 단지별 1건, 일반 건축물은 개별 조회합니다. 지도에서 건물 외곽선을 클릭하세요.</p><div class="stats"><div class="stat"><strong id="totalBuilding">–</strong><span>조사대상</span></div><div class="stat"><strong id="mappedBuilding">–</strong><span>지도 연결</span></div><div class="stat"><strong id="unmappedBuilding">–</strong><span>지도 미연결</span></div></div><label class="field-caption" for="search">건물명 · 소재지 · PNU 검색</label><div class="search"><span>⌕</span><input type="text" lang="ko" inputmode="text" autocomplete="off" spellcheck="false" id="search" autocomplete="off" placeholder="일부만 입력: 부영, 송정동 202, 101동"></div><p class="searchhelp">예: <b>부영</b> → 전체 블록에서 부분검색 · <b>부영 101동</b> → 해당 단지 검색</p><div class="filters"><select id="dong"><option value="">전체 법정동</option></select><select id="block"><option value="">전체 수급블록</option></select><select id="purpose"><option value="">전체 용도</option></select><select id="coord"><option value="">위치정보 전체</option><option value="yes">지도 연결</option><option value="no">지도 미연결</option></select></div><div class="block-focus" id="blockFocus" aria-live="polite">현재 선택 블록: <strong>전체</strong></div><div class="filter-actions"><span class="result-count"><strong id="matchCount">–</strong>개 건축물</span><button id="clearFilter" class="button ghost">필터 초기화</button></div><div class="filter-actions"><button class="button primary" id="exportAll">현재 목록 CSV</button><button id="zoomResults" class="button primary">검색 결과 지도 보기</button><button class="button" id="zoomAll">전체 블록 보기</button></div></div><div class="left-toggle" role="tablist" aria-label="왼쪽 정보 보기"><button id="leftListTab" class="chosen" type="button" aria-selected="true">건축물 목록</button><button id="leftBlockTab" type="button" aria-selected="false">블록 분석</button></div>
 <section id="blockFullPanel" class="block-full" aria-label="수급블록 통계"><div id="blockStatBody" class="block-stats-inner"><div class="block-empty">지도에서 블록을 클릭하거나 왼쪽에서 수급블록을 선택하면 최초 프로그램의 상세 통계가 표시됩니다.</div></div></section>
 <div class="list" id="resultList"><div class="empty">자료를 불러오는 중입니다.</div></div></aside>
@@ -431,4 +431,35 @@ try{
  const s=document.createElement('script');s.textContent=code;document.body.appendChild(s);s.textContent='';
  window.__PRE=null;
  const b=document.getElementById('svBoot');if(b)b.remove();
-}catch(err){msg(String(err.message||err));console.error(err)}})();</script></body></html>
+}catch(err){msg(String(err.message||err));console.error(err)}})();</script><script>
+/* 새 버전 알림: 저장소의 version.json(업로드 때 자동 생성)과 이 파일 제목의 버전을 비교.
+   더 새 버전이 올라와 있으면 위쪽에 알림을 띄우고, [업데이트]를 누르면 새 파일을 받아 다시 엶. 입력한 자료는 기기에 그대로 남음 */
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const my = (document.title.match(/v(\d+(?:\.\d+)*)/) || [])[1]; if (!my) return;
+  const cmp = (a, b) => { a = a.split('.').map(Number); b = b.split('.').map(Number); for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
+  let shown = false, last = 0;
+  async function chk() {
+    if (shown || document.hidden || Date.now() - last < 5 * 60e3 || navigator.onLine === false) return; last = Date.now();
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+      const v = String(((await r.json()) || {}).v || ''); if (!/^\d+(\.\d+)*$/.test(v) || cmp(v, my) <= 0) return;
+      shown = true;
+      const d = document.createElement('div'); d.id = 'appUpd';
+      d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#12283f;color:#fff;border-radius:12px;padding:9px 10px 9px 13px;display:flex;align-items:center;gap:8px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
+      const bs = 'border:0;border-radius:9px;font:800 13px system-ui,sans-serif;min-height:38px;padding:0 13px;flex-shrink:0;';
+      d.innerHTML = '<span style="flex:1;min-width:0">새 버전 v' + v + '이 나왔습니다 (지금 v' + my + ')<br><small style="font-weight:400;opacity:.8">입력한 자료는 그대로 남습니다</small></span><button type="button" data-u style="' + bs + 'background:#facc15;color:#111">업데이트</button><button type="button" data-x aria-label="닫기" style="' + bs + 'background:rgba(255,255,255,.14);color:#fff;padding:0 11px">✕</button>';
+      d.querySelector('[data-x]').onclick = () => d.remove();
+      d.querySelector('[data-u]').onclick = async ev => {
+        ev.target.disabled = true; ev.target.textContent = '받는 중…';
+        try { await (await fetch(location.href.split('#')[0], { cache: 'reload' })).blob(); } catch (e) {}
+        location.reload();
+      };
+      document.body.appendChild(d);
+    } catch (e) {}
+  }
+  setTimeout(chk, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
+  setInterval(chk, 15 * 60e3);
+})();
+</script></body></html>
