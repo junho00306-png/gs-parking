@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko-KR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v27</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v28</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="" crossorigin="anonymous">
 <style> 
 :root{--navy:#132941;--navy2:#203d56;--ink:#172b40;--muted:#6b7c8f;--line:#dce5ec;--teal:#078d87;--teal-tint:#e5f5f3;--blue:#3d7196;--surface:#fff;--bg:#f3f6f8;--warn:#a56d13;--warnbg:#fff6de}
@@ -397,10 +397,21 @@ body.svnight .sv-stat{background:#1d2b4a!important;color:#fff!important}
 .sv-acts button.on{background:#ffe8a3;border-color:#e0a800}
 @media(max-width:850px){body.mobile-view-block .sv-leg-add,body.mobile-view-survey .sv-leg-add{flex-direction:row;gap:4px}body.mobile-view-block .sv-leg-add button,body.mobile-view-survey .sv-leg-add button{min-width:0;padding:5px 6px;font-size:11px}
  body.mobile-view-block .sv-leg .sv-leg-key,body.mobile-view-survey .sv-leg .sv-leg-key{right:0;bottom:calc(100% + 6px);flex-direction:row;flex-wrap:wrap;white-space:normal;width:240px;gap:3px 9px;font-size:11px}}
+
+/* v28: 지도 위 노외+/노상+/나대지+/범례를 지도 위쪽 왼편 한 줄로, 터치 기기는 +/- 확대 버튼 숨김(두 손가락 확대) */
+@media(pointer:coarse){.leaflet-control-zoom{display:none!important}}
+.leaflet-control-zoom a{width:26px!important;height:26px!important;line-height:26px!important;font-size:16px!important}
+@media(max-width:850px){
+ .sv-leg{right:8px!important;bottom:96px!important}
+ body.mobile-view-block .sv-leg,body.mobile-view-survey .sv-leg{top:6px!important;left:6px!important;right:auto!important;bottom:auto!important;align-items:flex-start}
+ body.mobile-view-block .sv-leg-add,body.mobile-view-survey .sv-leg-add{flex-direction:row;gap:4px}
+ body.mobile-view-block .sv-leg-add button,body.mobile-view-survey .sv-leg-add button{min-width:0;padding:3px 6px;font-size:11px;border-radius:7px;background:rgba(255,255,255,.88)}
+ body.mobile-view-block .sv-leg .sv-leg-key,body.mobile-view-survey .sv-leg .sv-leg-key{left:0;right:auto;top:calc(100% + 5px);bottom:auto}
+}
 </style>
 </head><body>
 <div class="app">
-<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v27 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
+<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v28 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
 <aside class="left"><div class="left-top"><div class="mini-cap">BUILDING DIRECTORY</div><h2 class="section-title">건축물 찾기</h2><p class="section-desc">아파트는 단지별 1건, 일반 건축물은 개별 조회합니다. 지도에서 건물 외곽선을 클릭하세요.</p><div class="stats"><div class="stat"><strong id="totalBuilding">–</strong><span>조사대상</span></div><div class="stat"><strong id="mappedBuilding">–</strong><span>지도 연결</span></div><div class="stat"><strong id="unmappedBuilding">–</strong><span>지도 미연결</span></div></div><label class="field-caption" for="search">건물명 · 소재지 · PNU 검색</label><div class="search"><span>⌕</span><input type="text" lang="ko" inputmode="text" autocomplete="off" spellcheck="false" id="search" autocomplete="off" placeholder="일부만 입력: 부영, 송정동 202, 101동"></div><p class="searchhelp">예: <b>부영</b> → 전체 블록에서 부분검색 · <b>부영 101동</b> → 해당 단지 검색</p><div class="filters"><select id="dong"><option value="">전체 법정동</option></select><select id="block"><option value="">전체 수급블록</option></select><select id="purpose"><option value="">전체 용도</option></select><select id="coord"><option value="">위치정보 전체</option><option value="yes">지도 연결</option><option value="no">지도 미연결</option></select></div><div class="block-focus" id="blockFocus" aria-live="polite">현재 선택 블록: <strong>전체</strong></div><div class="filter-actions"><span class="result-count"><strong id="matchCount">–</strong>개 건축물</span><button id="clearFilter" class="button ghost">필터 초기화</button></div><div class="filter-actions"><button class="button primary" id="exportAll">현재 목록 CSV</button><button id="zoomResults" class="button primary">검색 결과 지도 보기</button><button class="button" id="zoomAll">전체 블록 보기</button></div></div><div class="left-toggle" role="tablist" aria-label="왼쪽 정보 보기"><button id="leftListTab" class="chosen" type="button" aria-selected="true">건축물 목록</button><button id="leftBlockTab" type="button" aria-selected="false">블록 분석</button></div>
 <section id="blockFullPanel" class="block-full" aria-label="수급블록 통계"><div id="blockStatBody" class="block-stats-inner"><div class="block-empty">지도에서 블록을 클릭하거나 왼쪽에서 수급블록을 선택하면 최초 프로그램의 상세 통계가 표시됩니다.</div></div></section>
 <div class="list" id="resultList"><div class="empty">자료를 불러오는 중입니다.</div></div></aside>
