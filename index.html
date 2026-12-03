@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko-KR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v47</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>광산구 주차시설조사 v48</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="" crossorigin="anonymous">
 <style> 
 :root{--navy:#132941;--navy2:#203d56;--ink:#172b40;--muted:#6b7c8f;--line:#dce5ec;--teal:#078d87;--teal-tint:#e5f5f3;--blue:#3d7196;--surface:#fff;--bg:#f3f6f8;--warn:#a56d13;--warnbg:#fff6de}
@@ -279,6 +279,9 @@ input[type="text"], textarea { font-family: "Malgun Gothic","Noto Sans KR",sans-
 .sv-opts button{border:1px solid #c3d6db;background:#fff;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:700;color:#355666;min-height:38px}
 .sv-multi{display:grid;gap:6px}.sv-multi>div{font-size:11px;color:#5d7283;display:flex;flex-direction:column;gap:2px}
 .sv-multi input{width:100%;border:1px solid #cfdde2;border-radius:8px;padding:8px 6px;font-size:14px}
+/* v48: 폰에서 칸을 누를 때 화면이 확대되지 않게 — 입력 글자 16px 이상 */
+@media (max-width:850px),(pointer:coarse){.sv-fld input,.sv-fld textarea,.sv-fld select,.sv-multi input,.sv-multi select,.sv-card input,.sv-card select,.sv-card textarea{font-size:16px!important}}
+
 .sv-btns{display:flex;gap:8px;margin-top:12px}.sv-btns button{flex:1;min-height:46px;font-size:14px}
 .sv-btns button.go,.sv-row button.go{background:#0e8079;border-color:#0e8079;color:#fff;flex:1.6}
 .sv-modal{position:fixed;inset:0;z-index:60000;background:#0d2436cc;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -414,7 +417,7 @@ body.svnight .sv-stat{background:#1d2b4a!important;color:#fff!important}
 </style>
 </head><body>
 <div class="app">
-<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v47 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
+<header><div class="brand"><div class="brandmark">GIS</div><div><h1>광산구 주차시설조사 <span style="font-size:10px;color:#7de4dd">v48 · 조사모드</span></h1><small>BUILDING REGISTER × PARKING SURVEY · 2026</small></div></div><div class="headright"><span class="hdpill">조사표 0–4번 자동조회</span><span class="date">건축물대장 2026.11.19 · 아파트 단지별 통합 · 건물 외곽선 2026.11.09</span></div></header>
 <aside class="left"><div class="left-top"><div class="mini-cap">BUILDING DIRECTORY</div><h2 class="section-title">건축물 찾기</h2><p class="section-desc">아파트는 단지별 1건, 일반 건축물은 개별 조회합니다. 지도에서 건물 외곽선을 클릭하세요.</p><div class="stats"><div class="stat"><strong id="totalBuilding">–</strong><span>조사대상</span></div><div class="stat"><strong id="mappedBuilding">–</strong><span>지도 연결</span></div><div class="stat"><strong id="unmappedBuilding">–</strong><span>지도 미연결</span></div></div><label class="field-caption" for="search">건물명 · 소재지 · PNU 검색</label><div class="search"><span>⌕</span><input type="text" lang="ko" inputmode="text" autocomplete="off" spellcheck="false" id="search" autocomplete="off" placeholder="일부만 입력: 부영, 송정동 202, 101동"></div><p class="searchhelp">예: <b>부영</b> → 전체 블록에서 부분검색 · <b>부영 101동</b> → 해당 단지 검색</p><div class="filters"><select id="dong"><option value="">전체 법정동</option></select><select id="block"><option value="">전체 수급블록</option></select><select id="purpose"><option value="">전체 용도</option></select><select id="coord"><option value="">위치정보 전체</option><option value="yes">지도 연결</option><option value="no">지도 미연결</option></select></div><div class="block-focus" id="blockFocus" aria-live="polite">현재 선택 블록: <strong>전체</strong></div><div class="filter-actions"><span class="result-count"><strong id="matchCount">–</strong>개 건축물</span><button id="clearFilter" class="button ghost">필터 초기화</button></div><div class="filter-actions"><button class="button primary" id="exportAll">현재 목록 CSV</button><button id="zoomResults" class="button primary">검색 결과 지도 보기</button><button class="button" id="zoomAll">전체 블록 보기</button></div></div><div class="left-toggle" role="tablist" aria-label="왼쪽 정보 보기"><button id="leftListTab" class="chosen" type="button" aria-selected="true">건축물 목록</button><button id="leftBlockTab" type="button" aria-selected="false">블록 분석</button></div>
 <section id="blockFullPanel" class="block-full" aria-label="수급블록 통계"><div id="blockStatBody" class="block-stats-inner"><div class="block-empty">지도에서 블록을 클릭하거나 왼쪽에서 수급블록을 선택하면 최초 프로그램의 상세 통계가 표시됩니다.</div></div></section>
 <div class="list" id="resultList"><div class="empty">자료를 불러오는 중입니다.</div></div></aside>
